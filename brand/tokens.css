@@ -1,0 +1,27 @@
+/* Yisi Catering Services: brand tokens.
+   One source of truth for colours and fonts. The brand guide, menu, flyer,
+   social posts and the website all import this file, so changing a value here
+   changes it everywhere. */
+@import url("fonts/fonts.css");
+
+:root {
+  /* Core colours */
+  --yisi-orange: #F7931E; /* main brand colour, from the logo */
+  --sunrise:     #FBB03B; /* logo plate; accents, text on black */
+  --ink:         #161311; /* "Chef Black": text and dark sections */
+  --cream:       #FFF6EA; /* light background */
+
+  /* Supporting colours */
+  --charcoal:    #2A2420; /* cards on dark sections */
+  --pepper:      #B5470F; /* orange text on light backgrounds */
+  --eru:         #1E7A4C; /* "Traditional" tag, small doses */
+  --muted:       #5C524A; /* secondary text on cream */
+  --line:        #EADFCE; /* borders on cream */
+
+  /* Fonts */
+  --font-display: "Fredoka", "Trebuchet MS", sans-serif;  /* headings: rounded, like the logo */
+  --font-body:    "DM Sans", system-ui, sans-serif;       /* paragraphs, menus, forms */
+  --font-script:  "Kaushan Script", cursive;               /* short taglines only */
+
+  --radius: 18px;
+}

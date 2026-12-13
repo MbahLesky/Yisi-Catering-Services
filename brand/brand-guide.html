@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yisi Catering Services — Brand Guide</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Each .page is one 1600×1000 slide. They stack when viewed in a browser
+     and print one per page when exported to PDF. */
+  @page { size: 1600px 1000px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d2ca; font-family: var(--font-body); color: var(--ink); }
+  .page {
+    width: 1600px; height: 1000px; position: relative; overflow: hidden;
+    background: var(--cream); padding: 80px 96px; margin: 0 auto 40px;
+    page-break-after: always; display: flex; flex-direction: column;
+  }
+  @media print { body { background: none; } .page { margin: 0; } }
+
+  .dark   { background: var(--ink) url(pattern-on-dark.svg); color: #fff; }
+  .orange { background: var(--yisi-orange) url(pattern-on-orange.svg); }
+  .patterned { background: var(--cream) url(pattern-on-cream.svg); }
+
+  /* Shared slide furniture */
+  .kicker { font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: .16em; text-transform: uppercase; color: var(--pepper); }
+  .dark .kicker { color: var(--sunrise); }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -.01em; margin: 10px 0 18px; }
+  h3 { font-family: var(--font-display); font-weight: 600; font-size: 26px; margin-bottom: 8px; }
+  .lead { font-size: 21px; line-height: 1.55; color: var(--muted); max-width: 760px; }
+  .dark .lead { color: #d8cfc6; }
+  .pn { position: absolute; bottom: 36px; right: 96px; font-size: 14px; color: var(--muted); font-weight: 500; }
+  .pn b { font-family: var(--font-display); color: var(--yisi-orange); }
+  .dark .pn { color: #9b9088; }
+  .grow { flex: 1; min-height: 0; }
+  .row { display: flex; gap: 28px; }
+  .card { background: #fff; border-radius: var(--radius); padding: 28px; box-shadow: 0 2px 12px rgba(22,19,17,.06); }
+  .small { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .script { font-family: var(--font-script); }
+
+  /* 1. Cover */
+  .cover { justify-content: center; align-items: center; text-align: center; }
+  .cover img { width: 520px; }
+  .cover .script { font-size: 54px; color: var(--sunrise); margin-top: 26px; }
+  .cover .t { font-family: var(--font-display); font-size: 20px; letter-spacing: .3em; text-transform: uppercase; margin-top: 30px; color: #cfc5bb; }
+
+  /* 2. Story */
+  .story { display: grid; grid-template-columns: 1fr 560px; gap: 64px; align-items: stretch; }
+  .story .photo { border-radius: 24px; background: url(../assets/people/team-3.jpg) center 35%/cover; }
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
+  .values div { border-left: 4px solid var(--yisi-orange); padding: 4px 0 4px 18px; }
+  .values b { font-family: var(--font-display); font-size: 22px; display: block; }
+
+  /* 3. Logo */
+  .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 18px; }
+  .logos > div { border-radius: var(--radius); height: 300px; display: grid; place-items: center; position: relative; }
+  .logos img { max-height: 220px; max-width: 78%; }
+  .logos span { position: absolute; bottom: 14px; left: 18px; font-size: 13px; font-weight: 700; }
+  .rules3 { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .clear { position: relative; height: 170px; display: grid; place-items: center; border: 2px dashed var(--yisi-orange); border-radius: 12px; background: #fff; }
+  .clear img { height: 110px; }
+
+  /* 4. Logo don'ts */
+  .donts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 18px; }
+  .donts > div { background: #fff; border-radius: var(--radius); overflow: hidden; }
+  .donts .box { height: 230px; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .donts .box::after { content: "✕"; position: absolute; top: 12px; right: 14px; width: 34px; height: 34px; border-radius: 50%; background: #c0392b; color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .donts .ok::after { content: "✓"; background: var(--eru); }
+  .donts img { max-height: 150px; max-width: 70%; }
+  .donts p { padding: 14px 18px 18px; font-size: 15px; color: var(--muted); }
+  .donts b { color: var(--ink); display: block; font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+
+  /* 5. Colour */
+  .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 10px; }
+  .sw2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+  .chip { border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sw .chip { height: 330px; } .sw2 .chip { height: 210px; }
+  .chip b { font-family: var(--font-display); font-size: 26px; font-weight: 600; }
+  .chip code { font-size: 15px; opacity: .85; font-family: var(--font-body); }
+  .chip small { font-size: 14px; opacity: .85; margin-top: 6px; }
+
+  /* 6. Type */
+  .type { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 10px; }
+  .type .card { display: flex; flex-direction: column; }
+  .type .aa { font-size: 120px; line-height: 1; margin: 8px 0 14px; }
+  .type .name { font-family: var(--font-display); font-size: 24px; font-weight: 600; }
+  .hier { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .hier .card > * + * { margin-top: 10px; }
+
+  /* 7. Graphic elements */
+  .pats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 10px; }
+  .pats > div { height: 230px; border-radius: var(--radius); display: flex; align-items: flex-end; padding: 18px; font-weight: 700; font-size: 15px; }
+  .ui { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 22px; margin-top: 24px; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; font-weight: 700; font-size: 17px; margin: 0 10px 12px 0; font-family: var(--font-body); }
+  .btn.primary { background: var(--yisi-orange); color: var(--ink); }
+  .btn.dark { background: var(--ink); color: #fff; }
+  .btn.ghost { border: 2px solid var(--ink); color: var(--ink); }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 5px 13px; border-radius: 999px; color: #fff; margin: 0 6px 8px 0; }
+  .trad { background: var(--eru); } .mod { background: var(--pepper); } .both { background: var(--ink); }
+  .dish { display: flex; gap: 16px; align-items: center; }
+  .dish .im { width: 120px; height: 120px; border-radius: 50%; background-size: cover; background-position: center; border: 5px solid var(--yisi-orange); flex: none; }
+  .dish b { font-family: var(--font-display); font-size: 22px; font-weight: 600; display: block; margin: 2px 0; }
+
+  /* 8. Photography */
+  .photos { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  .photos div { border-radius: 16px; background-size: cover; background-position: center; }
+  .photos .big { grid-column: span 2; grid-row: span 2; }
+  .tips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px; }
+  .tips div { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .tips b { display: block; font-family: var(--font-display); font-size: 19px; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+
+  /* 9. Menu */
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 8px; }
+  .cat { background: #fff; border-radius: var(--radius); padding: 22px 24px; }
+  .cat h3 { font-size: 22px; color: var(--pepper); }
+  .cat li { list-style: none; font-size: 16px; padding: 5px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 8px; }
+  .cat li:last-child { border: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; margin-top: 7px; }
+
+  /* 10. Voice */
+  .voice { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 10px; }
+  .say li, .avoid li { list-style: none; font-size: 18px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .quote { font-family: var(--font-script); font-size: 40px; color: var(--sunrise); line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page dark cover">
+  <img src="assets/logo-on-dark.png" alt="Yisi Catering Services logo">
+  <div class="script">Taste Excellence, Served Fresh</div>
+  <div class="t">Brand Guide · 2026</div>
+</section>
+
+<!-- 2. STORY -->
+<section class="page">
+  <div class="story grow">
+    <div>
+      <div class="kicker">01 · Who we are</div>
+      <h1>Traditional &amp; modern meals, served with care</h1>
+      <p class="lead">Yisi Catering Services cooks and serves food for weddings, corporate events, engagements and house parties across Cameroon. Our menu brings the dishes people grew up with, like Ndolé, Achu and Eru, to the same table as party favourites such as Jollof Rice and grilled chicken.</p>
+      <div class="values">
+        <div><b>Fresh</b><span class="small">Cooked for each event, on the day.</span></div>
+        <div><b>Rooted</b><span class="small">Proud of Cameroonian recipes and flavours.</span></div>
+        <div><b>Professional</b><span class="small">Uniformed team, on time, clean setup.</span></div>
+        <div><b>Warm</b><span class="small">We serve guests the way we'd serve family.</span></div>
+      </div>
+    </div>
+    <div class="photo"></div>
+  </div>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 2</div>
+</section>
+
+<!-- 3. LOGO -->
+<section class="page">
+  <div class="kicker">02 · Logo</div>
+  <h1>Three versions, one logo</h1>
+  <p class="lead">Use the version made for the background. Never recolour the logo yourself.</p>
+  <div class="logos">
+    <div style="background:#fff;border:1px solid var(--line)"><img src="assets/logo-on-light.png" alt=""><span>On cream or white</span></div>
+    <div style="background:var(--ink)"><img src="assets/logo-on-dark.png" alt=""><span style="color:#fff">On Chef Black</span></div>
+    <div style="background:var(--yisi-orange)"><img src="assets/logo-on-orange.png" alt=""><span>On Yisi Orange</span></div>
+  </div>
+  <div class="rules3">
+    <div class="card"><h3>Clear space</h3><div class="clear"><img src="assets/logo-on-light.png" alt=""></div><p class="small" style="margin-top:10px">Keep empty space around the logo at least the height of the "Y".</p></div>
+    <div class="card"><h3>Minimum size</h3><p class="small">Print: 25 mm wide<br>Screen: 120 px wide<br><br>Below that, "Catering Services" becomes unreadable. Use the word-mark on its own instead.</p></div>
+    <div class="card"><h3>Files</h3><p class="small">PNG for documents and social media.<br>SVG for the website and large print (it stays sharp at any size).<br><br>All in <b>brand/assets/</b></p></div>
+  </div>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 3</div>
+</section>
+
+<!-- 4. LOGO DON'TS -->
+<section class="page">
+  <div class="kicker">02 · Logo</div>
+  <h1>Do this, not that</h1>
+  <div class="donts" style="grid-template-columns:repeat(4,1fr)">
+    <div><div class="box ok" style="background:var(--ink)"><img src="assets/logo-on-dark.png" alt=""></div><p><b>Correct version</b>Right logo for the background, enough space.</p></div>
+    <div><div class="box" style="background:var(--cream)"><img src="assets/logo-on-light.png" alt="" style="transform:scaleX(1.5)"></div><p><b>Don't stretch</b>Always resize from a corner, keeping its shape.</p></div>
+    <div><div class="box" style="background:var(--cream)"><img src="assets/logo-on-light.png" alt="" style="filter:hue-rotate(160deg)"></div><p><b>Don't recolour</b>Orange, white and black only.</p></div>
+    <div><div class="box" style="background:var(--yisi-orange)"><img src="assets/logo-on-light.png" alt=""></div><p><b>Don't lose contrast</b>Orange logo on orange disappears. Use the white version.</p></div>
+    <div><div class="box" style="background:url(../assets/food/jollof-rice.jpg) center/cover"><img src="assets/logo-on-light.png" alt=""></div><p><b>Don't place on busy photos</b>Put it on a solid panel or a dark overlay.</p></div>
+    <div><div class="box" style="background:var(--cream)"><img src="assets/logo-on-light.png" alt="" style="transform:rotate(-18deg)"></div><p><b>Don't rotate</b>Keep it level.</p></div>
+    <div><div class="box" style="background:var(--cream)"><img src="assets/logo-on-light.png" alt="" style="filter:drop-shadow(8px 8px 4px rgba(0,0,0,.6))"></div><p><b>Don't add effects</b>No shadows, glows or outlines.</p></div>
+    <div><div class="box ok" style="background:linear-gradient(rgba(22,19,17,.62),rgba(22,19,17,.62)),url(../assets/food/jollof-rice.jpg) center/cover"><img src="assets/logo-on-dark.png" alt=""></div><p><b>Photo, done right</b>A dark overlay keeps the logo readable.</p></div>
+  </div>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 4</div>
+</section>
+
+<!-- 5. COLOUR -->
+<section class="page">
+  <div class="kicker">03 · Colour</div>
+  <h1>Warm, bold, appetising</h1>
+  <div class="sw">
+    <div class="chip" style="background:var(--yisi-orange)"><b>Yisi Orange</b><code>#F7931E · RGB 247 147 30</code><small>Main brand colour</small></div>
+    <div class="chip" style="background:var(--sunrise)"><b>Sunrise</b><code>#FBB03B · RGB 251 176 59</code><small>Accents, text on black</small></div>
+    <div class="chip" style="background:var(--ink);color:#fff"><b style="color:var(--sunrise)">Chef Black</b><code>#161311 · RGB 22 19 17</code><small>Text, dark sections</small></div>
+    <div class="chip" style="background:var(--cream);border:1px solid var(--line)"><b>Cream</b><code>#FFF6EA · RGB 255 246 234</code><small>Light background</small></div>
+  </div>
+  <div class="sw2">
+    <div class="chip" style="background:var(--charcoal);color:#fff"><b>Charcoal</b><code>#2A2420</code><small>Cards on dark sections</small></div>
+    <div class="chip" style="background:var(--pepper);color:#fff"><b>Pepper</b><code>#B5470F</code><small>Orange text &amp; links on light</small></div>
+    <div class="chip" style="background:var(--eru);color:#fff"><b>Eru Green</b><code>#1E7A4C</code><small>"Traditional" tag only, small doses</small></div>
+  </div>
+  <p class="small" style="margin-top:22px"><b style="color:var(--ink)">Readability rule:</b> black text on orange buttons (never white). Use Pepper when text must look orange on a light background.</p>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 5</div>
+</section>
+
+<!-- 6. TYPOGRAPHY -->
+<section class="page">
+  <div class="kicker">04 · Typography</div>
+  <h1>Three fonts, each with one job</h1>
+  <div class="type">
+    <div class="card"><span class="kicker" style="font-size:13px">Headings</span><div class="aa" style="font-family:var(--font-display);font-weight:700">Aa</div><div class="name">Fredoka</div><p class="small">Round and friendly, close to the bubbly letters in the logo. Semibold (600) or Bold (700).</p></div>
+    <div class="card"><span class="kicker" style="font-size:13px">Body text</span><div class="aa">Aa</div><div class="name">DM Sans</div><p class="small">Clean and easy to read in menus, paragraphs and forms. Regular (400), Medium (500), Bold (700).</p></div>
+    <div class="card"><span class="kicker" style="font-size:13px">Accent</span><div class="aa script" style="color:var(--yisi-orange)">Aa</div><div class="name">Kaushan Script</div><p class="small">Hand-written feel, echoing "Catering Services". Only for short taglines, never for paragraphs.</p></div>
+  </div>
+  <div class="hier">
+    <div class="card">
+      <div class="script" style="font-size:30px;color:var(--pepper)">Taste Excellence, Served Fresh</div>
+      <div style="font-family:var(--font-display);font-weight:700;font-size:46px;line-height:1.05">Catering for every occasion</div>
+      <div style="font-family:var(--font-display);font-weight:600;font-size:26px">Traditional Dishes</div>
+      <p style="font-size:17px;line-height:1.6;color:var(--muted)">From Ndolé with plantains to Achu and yellow soup, we cook the recipes your guests grew up with.</p>
+    </div>
+    <div class="card small" style="font-size:16px;line-height:1.9">
+      <b style="color:var(--ink)">Sizes (website)</b><br>
+      Tagline: Kaushan Script, 28–36 px<br>
+      Heading 1: Fredoka Bold, 48–72 px<br>
+      Heading 2: Fredoka Semibold, 28–36 px<br>
+      Body: DM Sans Regular, 17–18 px<br>
+      Small print: DM Sans, 14 px<br><br>
+      <b style="color:var(--ink)">Free to use:</b> all three are Google Fonts, free for print and web.
+    </div>
+  </div>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 6</div>
+</section>
+
+<!-- 7. GRAPHIC ELEMENTS -->
+<section class="page">
+  <div class="kicker">05 · Graphic elements</div>
+  <h1>Doodle pattern &amp; building blocks</h1>
+  <div class="pats">
+    <div style="background:var(--ink) url(pattern-on-dark.svg);color:#fff">On Chef Black: 14% white</div>
+    <div style="background:var(--yisi-orange) url(pattern-on-orange.svg)">On Yisi Orange: 32% white</div>
+    <div style="background:var(--cream) url(pattern-on-cream.svg);border:1px solid var(--line)">On Cream: 13% Pepper</div>
+  </div>
+  <div class="ui">
+    <div class="card"><h3>Buttons</h3><span class="btn primary">Book now</span><span class="btn dark">Call us</span><span class="btn ghost">See the menu</span><p class="small">Fully rounded ("pill") shape.</p></div>
+    <div class="card"><h3>Dish tags</h3><span class="tag trad">Traditional</span><span class="tag mod">Modern</span><span class="tag both">Loved by all</span><p class="small" style="margin-top:8px">Each dish gets one tag, showing our traditional-meets-modern range.</p></div>
+    <div class="card"><h3>Dish badge</h3>
+      <div class="dish"><div class="im" style="background-image:url(../assets/food/ndole.jpg)"></div><div><span class="tag trad">Traditional</span><b>Ndolé</b><span class="small">Round photo in an orange ring, the "plate" from the logo.</span></div></div>
+    </div>
+  </div>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 7</div>
+</section>
+
+<!-- 8. PHOTOGRAPHY -->
+<section class="page">
+  <div class="kicker">06 · Photography</div>
+  <h1>Let the food do the talking</h1>
+  <div class="photos grow">
+    <div class="big" style="background-image:url(../assets/food/jollof-rice.jpg)"></div>
+    <div style="background-image:url(../assets/food/ndole.jpg)"></div>
+    <div style="background-image:url(../assets/food/achu.jpg)"></div>
+    <div class="big" style="background-image:url(../assets/people/team-2.jpg);background-position:center 20%"></div>
+    <div style="background-image:url(../assets/food/puff-puff-beans.jpg)"></div>
+    <div style="background-image:url(../assets/food/grilled-chicken.jpg)"></div>
+  </div>
+  <div class="tips">
+    <div><b>Daylight</b>Shoot near a window or outside in shade. Avoid flash.</div>
+    <div><b>From above or 45°</b>Top-down for plates, angled for drinks and cakes.</div>
+    <div><b>Clean, warm plates</b>White plates on wood, cloth or a dark surface.</div>
+    <div><b>Show the team</b>Uniformed staff at events builds trust.</div>
+  </div>
+  <p class="small" style="margin-top:12px">Note: the food photos in this guide are temporary placeholders and will be replaced with Yisi's own photos.</p>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 8</div>
+</section>
+
+<!-- 9. MENU STRUCTURE -->
+<section class="page patterned">
+  <div class="kicker">07 · Menu</div>
+  <h1>Seven categories</h1>
+  <div class="cats" id="cats"></div>
+  <p class="small" style="margin-top:18px"><span class="tag trad">Traditional</span><span class="tag mod">Modern</span><span class="tag both">Loved by all</span></p>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 9</div>
+</section>
+
+<!-- 10. VOICE -->
+<section class="page dark">
+  <div class="kicker">08 · Voice</div>
+  <h1>How we sound</h1>
+  <p class="lead">Warm, confident and simple, like a host welcoming guests. Short sentences. Name real dishes. English and French are both welcome.</p>
+  <div class="voice grow" style="margin-top:28px">
+    <div>
+      <h3 style="color:var(--sunrise)">We say</h3>
+      <ul class="say">
+        <li>"Fresh Ndolé, cooked the morning of your event."</li>
+        <li>"From traditional to modern, we cater for every guest."</li>
+        <li>"Call 6 77 48 46 94 to book your event."</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--sunrise)">Our lines</h3>
+      <p class="quote">Taste Excellence, Served Fresh</p>
+      <p class="quote" style="font-size:30px;color:#fff;margin-top:14px">Delicious Meals, Professional Service, Unforgettable Events!</p>
+    </div>
+  </div>
+  <div class="pn"><b>Yisi</b> · Brand Guide · 10</div>
+</section>
+
+<script>
+  // Build the menu page from data/menu.json, so the guide always matches the real menu.
+  const colors = { traditional: 'var(--eru)', modern: 'var(--pepper)', both: 'var(--ink)' };
+  fetch('../data/menu.json').then(r => r.json()).then(menu => {
+    document.getElementById('cats').innerHTML = menu.categories.map(c => `
+      <div class="cat"><h3>${c.name}</h3><ul>${c.items.map(i =>
+        `<li><span>${i.name}${i.note ? ` <span class="small">(${i.note})</span>` : ''}</span><span class="dot" style="background:${colors[i.style]}"></span></li>`
+      ).join('')}</ul></div>`).join('');
+    document.body.dataset.ready = '1';
+  });
+</script>
+</body>
+</html>

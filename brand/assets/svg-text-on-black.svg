@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 611.54 278.19">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-2 {
+        fill: #f7931e;
+        font-size: 72px;
+      }
+
+      .cls-2, .cls-3 {
+        font-family: SuperMoods, 'Super Moods';
+      }
+
+      .cls-3 {
+        font-size: 90px;
+      }
+
+      .cls-3, .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-4 {
+        stroke-width: 0px;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        letter-spacing: -.03em;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <text class="cls-2" transform="translate(232.96 61.2)"><tspan x="0" y="0">Yisi </tspan><tspan x="-232.05" y="86.4">C</tspan><tspan class="cls-6" x="-194.54" y="86.4">a</tspan><tspan class="cls-1" x="-152.21" y="86.4">t</tspan><tspan x="-120.09" y="86.4">ering Se</tspan><tspan class="cls-5" x="157.46" y="86.4">r</tspan><tspan x="197.21" y="86.4">vices</tspan></text>
+      <g>
+        <path class="cls-4" d="M40.23,191.88c-22.22,0-40.23,18.01-40.23,40.23s18.01,40.23,40.23,40.23,40.23-18.01,40.23-40.23-18.01-40.23-40.23-40.23ZM59.01,254.21c-2.54,3.53-13.72,8.82-26.01-1.45-18.82-15.72-12.01-39.43-3.93-44.47,6.53-4.06,9.64-3.17,12.42-.81,3.49,2.97,4.27,7.95,4.17,10.3-.09,2.09-.73,5.63-3.15,6.26-.72.19-1.49.01-2.22-.13-1.85-.37-3.89-.54-5.64.19-4.9,2.02-2.88,8.08-1.07,11.66,1.51,2.99,3.8,6.12,6.89,7.66,2.09,1.04,3.96.86,5.7-.58,1.68-1.39,3.43-3.61,5.95-3.09,3.08.64,5.13,4.89,6.16,7.48.73,1.81,2.02,5.17.73,6.97Z"/>
+        <text class="cls-3" transform="translate(107.64 262.53)"><tspan x="0" y="0">6 77 48 46 94</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

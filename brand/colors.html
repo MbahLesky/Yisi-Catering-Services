@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yisi Catering — Colour Palette (proposal)</title>
+<style>
+  /* The palette as CSS variables: every later design and the website will read from these. */
+  :root{
+    --yisi-orange:#F7931E;  /* primary, from the logo */
+    --sunrise:#FBB03B;      /* secondary, from the logo's plate */
+    --ink:#161311;          /* warm black, chef jackets */
+    --charcoal:#2A2420;     /* dark surfaces, cards on black */
+    --cream:#FFF6EA;        /* light background */
+    --pepper:#B5470F;       /* deep orange, aprons; orange text/buttons on light */
+    --eru:#1E7A4C;          /* leafy green accent, "Traditional" tag */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);padding:48px}
+  .page{max-width:1180px;margin:0 auto}
+  h1{font-size:40px;letter-spacing:-.02em}
+  h2{font-size:22px;margin:48px 0 18px}
+  .sub{color:#5c524a;margin-top:6px;font-size:17px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .top img{height:120px}
+
+  .swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+  .sw{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(22,19,17,.08)}
+  .chip{height:150px;display:flex;align-items:flex-end;padding:12px;font-weight:700;font-size:13px}
+  .meta{padding:12px 14px 16px;font-size:13px;line-height:1.45}
+  .meta b{font-size:15px;display:block}
+  .meta code{color:#5c524a}
+  .meta p{color:#5c524a;margin-top:6px}
+  .core{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--pepper)}
+
+  .ratio{display:flex;height:54px;border:1px solid #eadfce;border-radius:14px;overflow:hidden;font-weight:700;font-size:14px}
+  .ratio div{display:flex;align-items:center;justify-content:center}
+
+  .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .logos div{border-radius:16px;height:220px;display:grid;place-items:center}
+  .logos img{max-height:170px;max-width:80%}
+
+  .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .rule{border-radius:14px;padding:18px;font-weight:700;font-size:18px;display:flex;flex-direction:column;justify-content:space-between;min-height:118px}
+  .rule small{font-size:12px;font-weight:600;opacity:.85;margin-top:12px}
+  .bad{outline:3px dashed #c0392b;outline-offset:-3px}
+
+  .preview{display:grid;grid-template-columns:1.25fr 1fr;border-radius:20px;overflow:hidden;background:var(--ink);color:#fff}
+  .preview .txt{padding:40px}
+  .eyebrow{color:var(--sunrise);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  .preview h3{font-size:36px;margin:10px 0 12px;line-height:1.1}
+  .preview p{color:#d8cfc6;margin-bottom:22px}
+  .btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;margin-right:8px}
+  .btn.primary{background:var(--yisi-orange);color:var(--ink)}
+  .btn.ghost{border:2px solid var(--sunrise);color:var(--sunrise)}
+  .preview .img{background:url(assets/sample-jollof.jpg) center/cover}
+  .cards{display:flex;gap:12px;margin-top:26px}
+  .card{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 16px;flex:1}
+  .card b{display:block;margin:6px 0 2px}
+  .card span{font-size:13px;color:#5c524a}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+  .card .tag{color:#fff}
+  .tag.trad{background:var(--eru)} .tag.mod{background:var(--pepper)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div>
+      <h1>Yisi Catering: colour palette</h1>
+      <p class="sub">Proposal for review. It's built on your logo's orange and black, with warm supporting colours taken from your food and your team's uniforms.</p>
+    </div>
+    <img src="assets/logo-on-light.png" alt="Yisi logo">
+  </div>
+
+  <h2>The palette</h2>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:var(--yisi-orange)">Aa</div>
+      <div class="meta"><span class="core">Core</span><b>Yisi Orange</b><code>#F7931E</code><p>Main brand colour, from the logo. Buttons, highlights, big shapes.</p></div></div>
+    <div class="sw"><div class="chip" style="background:var(--sunrise)">Aa</div>
+      <div class="meta"><span class="core">Core</span><b>Sunrise</b><code>#FBB03B</code><p>From the logo's plate. Accents, gradients, text on black.</p></div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink);color:var(--sunrise)">Aa</div>
+      <div class="meta"><span class="core">Core</span><b>Chef Black</b><code>#161311</code><p>Warm black, like the chef jackets. Text, dark sections.</p></div></div>
+    <div class="sw"><div class="chip" style="background:var(--cream);border-bottom:1px solid #eadfce">Aa</div>
+      <div class="meta"><span class="core">Core</span><b>Cream</b><code>#FFF6EA</code><p>Warm off-white background. Softer than pure white and makes food look warmer.</p></div></div>
+    <div class="sw"><div class="chip" style="background:var(--charcoal);color:#fff">Aa</div>
+      <div class="meta"><span class="core" style="color:#8a7e74">Support</span><b>Charcoal</b><code>#2A2420</code><p>Cards and panels on black sections.</p></div></div>
+    <div class="sw"><div class="chip" style="background:var(--pepper);color:#fff">Aa</div>
+      <div class="meta"><span class="core" style="color:#8a7e74">Support</span><b>Pepper</b><code>#B5470F</code><p>Deep orange, like the aprons. Orange text and links on light backgrounds.</p></div></div>
+    <div class="sw"><div class="chip" style="background:var(--eru);color:#fff">Aa</div>
+      <div class="meta"><span class="core" style="color:#8a7e74">Accent</span><b>Eru Green</b><code>#1E7A4C</code><p>Small doses only: the "Traditional" tag and fresh/leafy touches.</p></div></div>
+  </div>
+
+  <h2>How much of each</h2>
+  <div class="ratio">
+    <div style="flex:45;background:var(--cream);color:var(--ink)">Cream 45%</div>
+    <div style="flex:25;background:var(--ink);color:#fff">Chef Black 25%</div>
+    <div style="flex:20;background:var(--yisi-orange);color:var(--ink)">Orange 20%</div>
+    <div style="flex:6;background:var(--sunrise);color:var(--ink)">6%</div>
+    <div style="flex:3;background:var(--pepper);color:#fff"></div>
+    <div style="flex:1;background:var(--eru)"></div>
+  </div>
+
+  <h2>Logo on brand backgrounds (your existing versions)</h2>
+  <div class="logos">
+    <div style="background:var(--cream)"><img src="assets/logo-on-light.png" alt=""></div>
+    <div style="background:var(--ink)"><img src="assets/logo-on-dark.png" alt=""></div>
+    <div style="background:var(--yisi-orange)"><img src="assets/logo-on-orange.png" alt=""></div>
+  </div>
+
+  <h2>Readability rules</h2>
+  <div class="rules">
+    <div class="rule" style="background:var(--yisi-orange);color:var(--ink)">Black on orange <small>✓ 8.1 : 1, use for buttons</small></div>
+    <div class="rule" style="background:var(--ink);color:var(--sunrise)">Sunrise on black <small>✓ 10 : 1, headings on dark</small></div>
+    <div class="rule" style="background:var(--cream);color:var(--pepper);border:1px solid #eadfce">Pepper on cream <small>✓ 5.1 : 1, orange text on light</small></div>
+    <div class="rule bad" style="background:var(--yisi-orange);color:#fff">White on orange <small>✗ 2.3 : 1, hard to read; keep it for big logo text only</small></div>
+  </div>
+
+  <h2>Preview</h2>
+  <div class="preview">
+    <div class="txt">
+      <div class="eyebrow">Taste Excellence, Served Fresh</div>
+      <h3>Traditional &amp; modern meals for every occasion</h3>
+      <p>Weddings, corporate events and house parties across Cameroon.</p>
+      <span class="btn primary">Book now</span><span class="btn ghost">See the menu</span>
+      <div class="cards">
+        <div class="card"><span class="tag trad">Traditional</span><b>Ndolé</b><span>With plantains</span></div>
+        <div class="card"><span class="tag mod">Modern</span><b>Jollof Rice</b><span>With grilled chicken</span></div>
+      </div>
+    </div>
+    <div class="img" role="img" aria-label="Jollof rice"></div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "business": {
+    "name": "Yisi Catering Services",
+    "tagline": "Taste Excellence, Served Fresh",
+    "promise": "Delicious Meals, Professional Service, Unforgettable Events!",
+    "phone": "+237 6 77 48 46 94",
+    "phoneDisplay": "6 77 48 46 94",
+    "email": "yisicatering@cameroon.cm",
+    "country": "Cameroon",
+    "events": ["Weddings", "Corporate Events", "Engagements", "House Parties"]
+  },
+  "categories": [
+    {
+      "id": "traditional",
+      "name": "Traditional Dishes",
+      "items": [
+        { "name": "Fufu Corn & Kati Kati", "style": "traditional", "image": "fufu-corn-kati-kati.jpg" },
+        { "name": "Water Fufu & Eru", "style": "traditional", "image": "water-fufu-eru.jpg" },
+        { "name": "Achu & Yellow Soup", "style": "traditional", "image": "achu.jpg" },
+        { "name": "Ndolé", "style": "traditional", "image": "ndole.jpg" },
+        { "name": "Ekwang", "style": "traditional", "image": "ekwang.jpg" },
+        { "name": "Koki Beans", "style": "traditional", "image": "koki-beans.jpg" },
+        { "name": "Pepper Soup", "note": "Chicken, fish or goat", "style": "traditional", "image": "pepper-soup.jpg" }
+      ]
+    },
+    {
+      "id": "rice",
+      "name": "Rice & Classics",
+      "items": [
+        { "name": "Jollof Rice", "style": "modern", "image": "jollof-rice.jpg" },
+        { "name": "Fried Rice", "style": "modern", "image": "fried-rice.jpg" },
+        { "name": "White Rice & Stew", "style": "modern", "image": "rice-and-stew.jpg" },
+        { "name": "White Beans & Yam", "style": "modern", "image": "beans-and-yam.jpg" },
+        { "name": "Spaghetti (with Stew)", "style": "modern", "image": "spaghetti-stew.jpg" }
+      ]
+    },
+    {
+      "id": "proteins",
+      "name": "Proteins & Grills",
+      "items": [
+        { "name": "Grilled Chicken", "style": "both", "image": "grilled-chicken.jpg" },
+        { "name": "Beef Stew", "style": "both", "image": "beef-stew.jpg" },
+        { "name": "Goat Meat", "style": "both", "image": "goat-meat.jpg" },
+        { "name": "Seasoned Pork", "style": "both", "image": "pork.jpg" }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "name": "Breakfast",
+      "items": [
+        { "name": "Puff Puff & Beans", "style": "both", "image": "puff-puff-beans.jpg" },
+        { "name": "Pancakes", "style": "both", "image": "pancakes.jpg" },
+        { "name": "Omelette & Fried Irish", "style": "both", "image": "omelette-fried-irish.jpg" },
+        { "name": "Coffee", "style": "both", "image": "coffee.jpg" }
+      ]
+    },
+    {
+      "id": "salads",
+      "name": "Salads",
+      "items": [
+        { "name": "Vegetable Salad", "style": "modern", "image": "vegetable-salad.jpg" },
+        { "name": "Fruit Salad", "style": "modern", "image": "fruit-salad.jpg" }
+      ]
+    },
+    {
+      "id": "sweets",
+      "name": "Sweet Treats",
+      "items": [
+        { "name": "Cake", "style": "modern", "image": "cake.jpg" },
+        { "name": "Chin Chin", "style": "modern", "image": "chin-chin.jpg" },
+        { "name": "Donuts", "style": "modern", "image": "donuts.jpg" }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "items": [
+        { "name": "Ginger Drink", "style": "both", "image": "ginger-drink.jpg" },
+        { "name": "Pineapple Juice", "style": "both", "image": "pineapple-juice.jpg" },
+        { "name": "Orange Juice", "style": "both", "image": "orange-juice.jpg" },
+        { "name": "Palm Wine", "style": "both", "image": "palm-wine.jpg" }
+      ]
+    }
+  ]
+}
