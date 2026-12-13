@@ -4,7 +4,7 @@ Brand identity, marketing designs and the animated website for **Yisi Catering S
 caterers of traditional and modern meals for weddings, corporate events, engagements and
 house parties in Cameroon.
 
-📞 6 77 48 46 94 · ✉️ yisicatering@cameroon.cm
+📞 6 77 48 46 94 · ✉️ yisicatering@gmail.com
 
 ## What's in here
 
@@ -14,13 +14,16 @@ house parties in Cameroon.
 | `data/menu.json` | The menu: one source of truth used by the brand guide, printed menu and website |
 | `assets/food/` | One photo per dish (**placeholders**: to be replaced with Yisi's own photos) |
 | `assets/people/` | Team photos from Yisi events |
+| `mockups/` | Brand mockups (stationery, uniform, packaging, events, van, social) |
+| `menu/` | Printed A4 menu, built from `data/menu.json` |
+| `tools/export.js` | Turns any of the HTML designs into PNG + PDF |
 
 ## Roadmap
 
 1. ✅ Menu categories
 2. ✅ Brand guide (colours, fonts, logo rules, pattern, photography, voice)
 3. ✅ Mockups (stationery, uniform, packaging, event signage, van, social media), see `mockups/export/`
-4. ⏳ Printed menu
+4. ✅ Printed menu (A4, front and back), see `menu/export/`
 5. ⏳ Social media posts and flyer
 6. ⏳ Animated website (hero with rotating dishes, about, contact)
 
