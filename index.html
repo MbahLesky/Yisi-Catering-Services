@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yisi Catering Services | Traditional &amp; modern meals for every event</title>
+<meta name="description" content="Yisi Catering Services cooks Cameroonian traditional dishes and modern favourites for weddings, corporate events, engagements and house parties. Call 6 77 48 46 94.">
+<meta property="og:title" content="Yisi Catering Services">
+<meta property="og:description" content="Taste Excellence, Served Fresh. Traditional &amp; modern meals for every event in Cameroon.">
+<meta property="og:image" content="social/export/Yisi-Post-01.png">
+<link rel="icon" href="site/img/favicon.png">
+<link rel="stylesheet" href="brand/tokens.css">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav-logo" aria-label="Yisi Catering Services, home"><img src="site/img/logo-dark.png" alt="Yisi Catering Services"></a>
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="nav-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-sm">Book now</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO: dishes rotate automatically ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="script reveal" data-f="tagline">Taste Excellence, Served Fresh</p>
+      <h1 class="reveal">Traditional &amp; modern meals <span>for every event</span></h1>
+      <p class="lead reveal">From Ndolé and Achu to Jollof Rice and grilled chicken, we cook fresh and serve your guests at weddings, corporate events, engagements and house parties.</p>
+      <div class="hero-cta reveal">
+        <a href="#contact" class="btn">Book your event</a>
+        <a href="#menu" class="btn btn-ghost">See the menu</a>
+      </div>
+      <a class="hero-phone reveal" data-tel><span>Call us</span> <b data-f="phoneDisplay">6 77 48 46 94</b></a>
+    </div>
+
+    <div class="hero-stage" aria-roledescription="carousel" aria-label="Featured dishes">
+      <div class="ring"></div>
+      <div class="plate" id="plate"></div>
+      <div class="caption" aria-live="polite"><b id="dish-name"></b><span id="dish-tag" class="tag"></span></div>
+      <div class="thumbs" id="thumbs" role="tablist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCROLLING STRIP ============ -->
+<div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos reveal">
+      <div class="ph p1" style="background-image:url(assets/people/team-1.jpg)" role="img" aria-label="A Yisi chef at a wedding reception"></div>
+      <div class="ph p2" style="background-image:url(assets/people/team-3.jpg)" role="img" aria-label="The Yisi team serving at a buffet"></div>
+    </div>
+    <div class="about-text">
+      <p class="kicker reveal">About us</p>
+      <h2 class="reveal">Cameroonian flavour, served with care</h2>
+      <p class="reveal">Yisi Catering Services prepares traditional Cameroonian dishes and modern favourites for events of every size. Our team cooks, serves and sets up, so you can enjoy the day with your guests.</p>
+      <div class="values">
+        <div class="value reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"/></svg></i><b>Delicious meals</b><span>Cooked fresh for every event.</span></div>
+        <div class="value reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 8V6"/><path d="M10 6h4"/></svg></i><b>Professional service</b><span>A uniformed team that serves your guests.</span></div>
+        <div class="value reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></i><b>Unforgettable events</b><span>Food your guests will talk about.</span></div>
+      </div>
+      <div class="stats reveal">
+        <div><b data-count="dishes">0</b><span>dishes</span></div>
+        <div><b data-count="categories">0</b><span>menu categories</span></div>
+        <div><b data-count="events">0</b><span>event types</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU (built from data/menu.json) ============ -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <p class="kicker reveal">Our menu</p>
+    <h2 class="reveal">Pick your favourites</h2>
+    <p class="sub reveal">Mix traditional and modern dishes. We build the menu around your event and guest count.</p>
+    <div class="tabs reveal" id="tabs" role="tablist" aria-label="Menu categories"></div>
+    <div class="dishes" id="dishes"></div>
+    <div class="legend"><span class="tag traditional">Traditional</span><span class="tag modern">Modern</span><span class="tag both">Loved by all</span></div>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section class="events" id="events">
+  <div class="wrap">
+    <p class="kicker reveal">Events we cater</p>
+    <h2 class="reveal">Your day, our kitchen</h2>
+    <div class="event-cards">
+      <article class="event reveal"><div class="ph" style="background-image:url(assets/people/team-1.jpg)"></div><h3>Weddings</h3><p>Traditional and modern menus for your reception.</p></article>
+      <article class="event reveal"><div class="ph" style="background-image:url(assets/people/team-4.jpg)"></div><h3>Corporate Events</h3><p>Lunches, launches and end-of-year parties.</p></article>
+      <article class="event reveal"><div class="ph" style="background-image:url(assets/people/team-2.jpg)"></div><h3>Engagements</h3><p>Food that honours both families.</p></article>
+      <article class="event reveal"><div class="ph" style="background-image:url(assets/people/team-3.jpg)"></div><h3>House Parties</h3><p>Birthdays, christenings and get-togethers.</p></article>
+    </div>
+
+    <h3 class="how-title reveal">How booking works</h3>
+    <ol class="steps">
+      <li class="reveal"><b>1</b><h4>Tell us about your event</h4><p>Your date, venue and number of guests.</p></li>
+      <li class="reveal"><b>2</b><h4>We build your menu</h4><p>Choose your dishes and we send you a quote.</p></li>
+      <li class="reveal"><b>3</b><h4>We cook &amp; serve</h4><p>Our team arrives, sets up and serves your guests.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <p class="kicker reveal">Contact</p>
+      <h2 class="reveal">Planning an event? <span>Let's feed your guests.</span></h2>
+      <a class="c-line reveal" data-tel><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small>Call us</small><b data-f="phoneDisplay">6 77 48 46 94</b></span></a>
+      <a class="c-line reveal" data-mail><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>Email</small><b data-f="email">yisicatering@gmail.com</b></span></a>
+      <div class="c-line reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span><small>Based in</small><b data-f="country">Cameroon</b></span></div>
+    </div>
+
+    <form class="form reveal" id="form">
+      <h3>Request a quote</h3>
+      <div class="row">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label>Event type<select name="type" id="event-type"></select></label>
+        <label>Event date<input name="date" type="date"></label>
+      </div>
+      <label>Number of guests<input name="guests" type="number" min="1" inputmode="numeric"></label>
+      <label>Anything else?<textarea name="message" rows="4" placeholder="Venue, dishes you'd like, timing…"></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="form-note">This opens your email app with the details filled in. You can also call us directly.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="site/img/logo-dark.png" alt="Yisi Catering Services">
+    <p class="script" data-f="promise">Delicious Meals, Professional Service, Unforgettable Events!</p>
+    <p class="small">© <span id="year"></span> Yisi Catering Services · <a data-tel data-f="phoneDisplay">6 77 48 46 94</a> · <a data-mail data-f="email">yisicatering@gmail.com</a></p>
+  </div>
+</footer>
+
+<script src="site/main.js"></script>
+</body>
+</html>
