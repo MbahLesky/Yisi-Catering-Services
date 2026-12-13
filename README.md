@@ -16,6 +16,9 @@ house parties in Cameroon.
 | `assets/people/` | Team photos from Yisi events |
 | `mockups/` | Brand mockups (stationery, uniform, packaging, events, van, social) |
 | `menu/` | Printed A4 menu, built from `data/menu.json` |
+| `social/` | Feed posts and carousel (`posts.html`, 1080×1080) and stories (`stories.html`, 1080×1920); exports in `social/export/` |
+| `flyer/` | A5 flyer, front and back; PDF and PNG in `flyer/export/` |
+| `assets/js/fill.js` | Fills the social posts and flyer from `data/menu.json` |
 | `tools/export.js` | Turns any of the HTML designs into PNG + PDF |
 
 ## Roadmap
@@ -24,12 +27,23 @@ house parties in Cameroon.
 2. ✅ Brand guide (colours, fonts, logo rules, pattern, photography, voice)
 3. ✅ Mockups (stationery, uniform, packaging, event signage, van, social media), see `mockups/export/`
 4. ✅ Printed menu (A4, front and back), see `menu/export/`
-5. ⏳ Social media posts and flyer
+5. ✅ Social media posts, carousel, stories and A5 flyer, see `social/export/` and `flyer/export/`
 6. ⏳ Animated website (hero with rotating dishes, about, contact)
 
 ## Viewing the brand guide
 
 Open `brand/export/Yisi-Brand-Guide.pdf`, or the PNG pages in the same folder.
+
+## Re-exporting a design
+
+```bash
+node tools/export.js social/posts.html social/export Yisi-Post 1080 1080
+node tools/export.js social/stories.html social/export Yisi-Story 1080 1920
+node tools/export.js flyer/flyer.html flyer/export Yisi-Flyer 559 794 A5
+```
+
+To feature another dish in the "Dish of the week" post or the "Today's special" story, change
+`data-dish="..."` in the HTML to any dish name from `data/menu.json` and re-export.
 
 ## Note on photos
 
