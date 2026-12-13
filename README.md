@@ -19,7 +19,7 @@ house parties in Cameroon.
 
 1. ✅ Menu categories
 2. ✅ Brand guide (colours, fonts, logo rules, pattern, photography, voice)
-3. ⏳ Mockups (uniforms, packaging, business cards, signage)
+3. ✅ Mockups (stationery, uniform, packaging, event signage, van, social media), see `mockups/export/`
 4. ⏳ Printed menu
 5. ⏳ Social media posts and flyer
 6. ⏳ Animated website (hero with rotating dishes, about, contact)
