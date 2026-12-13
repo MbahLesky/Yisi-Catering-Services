@@ -14,35 +14,37 @@
   @media print { body { background: none; } .page { margin: 0; } }
 
   /* Header (front) */
-  .hero { background: var(--ink) url(../brand/pattern-on-dark.svg); color: #fff; text-align: center; padding: 26px 20px 22px; position: relative; }
-  .hero img { height: 150px; }
-  .hero .t { font-family: var(--font-display); font-weight: 700; font-size: 42px; letter-spacing: .04em; margin-top: 4px; }
+  .hero { background: var(--ink) url(../brand/pattern-on-dark.svg); color: #fff; text-align: center; padding: 18px 20px 16px; position: relative; }
+  .hero img { height: 104px; }
+  .hero .t { font-family: var(--font-display); font-weight: 700; font-size: 36px; letter-spacing: .04em; margin-top: 4px; }
   .hero .s { font-family: var(--font-script); color: var(--sunrise); font-size: 22px; margin-top: 2px; }
   .events { background: var(--yisi-orange); text-align: center; padding: 9px; font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: .03em; }
 
   /* Categories */
-  .body { padding: 22px 34px 0; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+  .body { padding: 16px 34px 0; flex: 1; display: flex; flex-direction: column; gap: 12px; }
   .cat h2 { font-family: var(--font-display); font-weight: 700; font-size: 25px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
   .cat h2::after { content: ""; flex: 1; height: 3px; background: var(--yisi-orange); border-radius: 2px; }
-  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 22px; }
   .item { display: flex; align-items: center; gap: 13px; }
-  .ph { width: 74px; height: 74px; border-radius: 50%; background-size: cover; background-position: center; border: 4px solid var(--yisi-orange); flex: none; }
+  .ph { width: 92px; height: 92px; border-radius: 50%; background-size: cover; background-position: center; border: 4px solid var(--yisi-orange); flex: none; }
   .item b { font-family: var(--font-display); font-weight: 600; font-size: 18px; display: block; line-height: 1.15; }
   .item .note { font-size: 12.5px; color: var(--muted); display: block; }
   .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; margin-top: 4px; }
   .traditional { background: var(--eru); } .modern { background: var(--pepper); } .both { background: var(--ink); }
 
   /* Compact layout for the back page */
-  .back .body { gap: 14px; padding-top: 26px; flex: none; }
-  .back .ph { width: 62px; height: 62px; border-width: 3px; }
+  .back .body { gap: 10px; padding-top: 20px; flex: none; }
+  .back .ph { width: 78px; height: 78px; border-width: 4px; }
   .back .item b { font-size: 16.5px; }
   .back .cat h2 { font-size: 22px; margin-bottom: 8px; }
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .duo .items { grid-template-columns: 1fr; }
+  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .trio .items { grid-template-columns: 1fr; }
+  .trio .ph { width: 70px; height: 70px; }
+  .trio .item { gap: 10px; }
 
   /* Event packages panel (back) */
   .pk { flex: none; margin: 14px 34px 10px; display: grid; grid-template-columns: 250px 1fr; border-radius: 18px; overflow: hidden; background: var(--ink); color: #fff; }
-  .pk-ph { background: url(../assets/people/team-3.jpg) center 35%/cover; min-height: 200px; }
+  .pk-ph { background: url(../assets/people/team-3.jpg) center 35%/cover; min-height: 150px; }
   .pk-tx { padding: 20px 24px; }
   .pk h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--sunrise); }
   .pk ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 12px 0; }
@@ -52,7 +54,7 @@
   .legend { justify-content: center; }
 
   /* Footer */
-  .foot { margin-top: auto; background: var(--ink); color: #fff; padding: 18px 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .foot { margin-top: auto; background: var(--ink); color: #fff; padding: 14px 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .foot .bk { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--ink); background: var(--yisi-orange); padding: 7px 16px; border-radius: 999px; }
   .foot .ph-n { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--sunrise); }
   .foot .em { font-size: 14px; color: #d8cfc6; }
@@ -71,14 +73,14 @@
   </div>
   <div class="events" data-f="events"></div>
   <div class="body" data-cats="traditional,rice"></div>
-  <div class="foot" style="margin-top:18px"><span class="bk">Book now</span><span class="ph-n" data-f="phoneDisplay"></span><span class="em" data-f="email"></span></div>
+  <div class="foot" style="margin-top:10px"><span class="bk">Book now</span><span class="ph-n" data-f="phoneDisplay"></span><span class="em" data-f="email"></span></div>
 </section>
 
 <section class="page back">
   <div class="body">
     <div data-cats="proteins"></div>
     <div data-cats="breakfast"></div>
-    <div class="duo"><div data-cats="salads,sweets"></div><div data-cats="drinks"></div></div>
+    <div class="trio"><div data-cats="salads"></div><div data-cats="sweets"></div><div data-cats="drinks"></div></div>
   </div>
   <div class="pk">
     <div class="pk-ph"></div>
