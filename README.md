@@ -19,7 +19,7 @@ house parties in Cameroon.
 | `social/` | Feed posts and carousel (`posts.html`, 1080×1080) and stories (`stories.html`, 1080×1920); exports in `social/export/` |
 | `flyer/` | A5 flyer, front and back; PDF and PNG in `flyer/export/` |
 | `assets/js/fill.js` | Fills the social posts and flyer from `data/menu.json` |
-| `index.html`, `site/` | The website (plain HTML, CSS and JavaScript; no build step) |
+| `web/` | The website (Next.js, hosted on Vercel). See `web/README.md` |
 | `tools/export.js` | Turns any of the HTML designs into PNG + PDF |
 
 ## Roadmap
@@ -29,26 +29,20 @@ house parties in Cameroon.
 3. ✅ Mockups (stationery, uniform, packaging, event signage, van, social media), see `mockups/export/`
 4. ✅ Printed menu (A4, front and back), see `menu/export/`
 5. ✅ Social media posts, carousel, stories and A5 flyer, see `social/export/` and `flyer/export/`
-6. ✅ Animated website (hero with rotating dishes, about, menu, events, contact), `index.html`
+6. ✅ Animated website (hero with rotating dishes, about, menu, events, contact), built with Next.js in `web/`
 
 ## The website
 
-`index.html` is the home page. Styles are in `site/style.css`, behaviour in `site/main.js`.
-The menu, hero dishes, phone and email all load from `data/menu.json`.
-
-Preview it on your computer (the menu needs a web server, so double-clicking the file won't load it):
+The site is a Next.js app in `web/`, hosted on Vercel: **https://yisi-catering-services.vercel.app** Every push to `main` updates the live
+site, and every other branch gets its own preview link.
 
 ```bash
-python3 -m http.server 8000
+cd web
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000.
-
-**Publish with GitHub Pages:** on GitHub, open *Settings → Pages*, set *Source* to
-*Deploy from a branch*, then pick `main` and `/ (root)`. The site goes live at
-https://mbahlesky.github.io/Yisi-Catering-Services/.
-
-To change the dishes in the hero, edit the `FEATURED` list at the top of `site/main.js`.
+Then open http://localhost:3000. More detail in `web/README.md`.
 
 ## Viewing the brand guide
 
