@@ -50,3 +50,16 @@ Enquiries go to WhatsApp now. To also receive them by email:
 - **The WhatsApp message wording:** edit `src/lib/order.ts`.
 - **Hero dishes:** edit `FEATURED` in `src/lib/menu.ts`.
 - **Colours:** edit `brand/tokens.css` at the repo root.
+
+## SEO and link previews
+
+| What | Where |
+| --- | --- |
+| Title, description, keywords, share text | `src/app/layout.tsx` (`metadata`) |
+| Picture shown when the link is pasted (WhatsApp, Facebook, X…) | `src/app/opengraph-image.jpg` + `.alt.txt` |
+| Business card for Google (name, phone, menu) | `jsonLd` in `src/app/page.tsx` |
+| `/robots.txt`, `/sitemap.xml` | `src/app/robots.ts`, `src/app/sitemap.ts` |
+
+To change the preview picture, edit `social/og-image.html`, then from the repo root run `node tools/og.js`.
+Moving to your own domain? Set `SITE_URL` (e.g. `https://yisicatering.com`) in Vercel's environment variables.
+Apps cache previews: if WhatsApp still shows an old one, test with a new link such as `…vercel.app/?v=2`.

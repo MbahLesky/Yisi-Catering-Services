@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yisi Catering Services: link preview image (1200 × 630)</title>
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  /* The picture WhatsApp, Facebook, LinkedIn, X, etc. show when the website link is pasted.
+     Export: node tools/og.js  →  web/src/app/opengraph-image.jpg */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #444; font-family: var(--font-body); }
+  .page { width: 1200px; height: 630px; position: relative; overflow: hidden;
+          background: var(--ink) url(../brand/pattern-on-dark.svg) 0 0/260px; color: #fff; }
+  .page::after { content: ""; position: absolute; inset: 0;
+          background: linear-gradient(90deg, var(--ink) 0 46%, rgba(22,19,17,.55) 62%, rgba(22,19,17,0) 80%); }
+  .ph { position: absolute; border-radius: 50%; background-size: cover; background-position: center;
+        border: 10px solid var(--ink); box-shadow: 0 18px 40px rgba(0,0,0,.45); z-index: 0; }
+  .p1 { width: 470px; height: 470px; right: -40px; top: 80px; background-image: url(../assets/food/jollof-rice.jpg); }
+  .p2 { width: 250px; height: 250px; right: 380px; top: -60px; background-image: url(../assets/food/ndole.jpg); }
+  .p3 { width: 230px; height: 230px; right: 360px; bottom: -70px; background-image: url(../assets/food/grilled-chicken.jpg); }
+  .ring { position: absolute; width: 560px; height: 560px; right: -85px; top: 35px; border-radius: 50%;
+          border: 3px dashed var(--sunrise); opacity: .55; }
+  .txt { position: absolute; left: 70px; top: 58px; width: 600px; z-index: 2; }
+  .txt img { height: 120px; display: block; margin-left: -6px; }
+  .script { font-family: var(--font-script); color: var(--sunrise); font-size: 34px; margin-top: 10px; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: 58px; line-height: 1.04; margin-top: 12px; }
+  h1 span { color: var(--yisi-orange); }
+  .ev { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .ev span { font-family: var(--font-display); font-weight: 600; font-size: 19px; border: 2px solid rgba(255,255,255,.28);
+             border-radius: 999px; padding: 6px 16px; color: #f3ebe1; }
+  .cta { position: absolute; left: 70px; bottom: 44px; z-index: 2; display: flex; align-items: center; gap: 18px; }
+  .cta .b { font-family: var(--font-display); font-weight: 700; font-size: 24px; background: var(--yisi-orange);
+            color: var(--ink); padding: 12px 26px; border-radius: 999px; }
+  .cta .n { font-family: var(--font-display); font-weight: 700; font-size: 34px; color: #fff; }
+  .cta .n small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 16px; color: #cfc5ba; }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="ring"></div>
+  <div class="ph p1"></div>
+  <div class="ph p2"></div>
+  <div class="ph p3"></div>
+  <div class="txt">
+    <img src="../brand/assets/logo-on-dark.png" alt="Yisi Catering Services">
+    <p class="script">Taste Excellence, Served Fresh</p>
+    <h1>Traditional &amp; modern meals <span>for every event</span></h1>
+    <div class="ev"><span>Weddings</span><span>Corporate</span><span>Engagements</span><span>House Parties</span></div>
+  </div>
+  <div class="cta">
+    <span class="b">Order on WhatsApp</span>
+    <span class="n">6 77 48 46 94<small>Cameroon · yisicatering@gmail.com</small></span>
+  </div>
+</section>
+</body>
+</html>

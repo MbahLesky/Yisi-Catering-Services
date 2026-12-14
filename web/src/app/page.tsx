@@ -11,7 +11,8 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import Reveal from '@/components/Reveal';
 import Year from '@/components/Year';
 import { ChatIcon, ClocheIcon, MailIcon, PhoneIcon, PinIcon, PotIcon, StarIcon } from '@/components/Icons';
-import { FEATURED, business, categories, dishes, mailHref, telHref, waHref } from '@/lib/menu';
+import { FEATURED, business, categories, dishes, mailHref, photo, telHref, waHref } from '@/lib/menu';
+import { SITE_URL } from '@/lib/site';
 
 const VALUES = [
   { icon: <PotIcon />, title: 'Delicious meals', text: 'Cooked fresh for every event.' },
@@ -30,11 +31,44 @@ const STEPS = [
   { title: 'We cook & serve', text: 'Our team arrives, sets up and serves your guests.' },
 ];
 
+// Structured data (JSON-LD): a machine-readable card about the business. Google
+// uses it for rich results (name, phone, area, menu) and AI search reads it too.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  '@id': `${SITE_URL}/#business`,
+  name: business.name,
+  slogan: business.tagline,
+  description: 'Traditional Cameroonian and modern meals, cooked and served for weddings, corporate events, engagements and house parties.',
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/logo-on-dark.png`,
+  image: [`${SITE_URL}/opengraph-image.jpg`, `${SITE_URL}${photo('jollof-rice.jpg')}`],
+  telephone: business.phone.replace(/\s/g, ''),
+  email: business.email,
+  address: { '@type': 'PostalAddress', addressCountry: 'CM' },
+  areaServed: { '@type': 'Country', name: business.country },
+  servesCuisine: ['Cameroonian', 'African'],
+  acceptsReservations: true,
+  contactPoint: { '@type': 'ContactPoint', telephone: business.phone.replace(/\s/g, ''), contactType: 'orders' },
+  sameAs: [`https://wa.me/${business.whatsapp}`],
+  hasMenu: {
+    '@type': 'Menu',
+    name: 'Yisi Catering Menu',
+    url: `${SITE_URL}/#menu`,
+    hasMenuSection: categories.map(c => ({
+      '@type': 'MenuSection',
+      name: c.name,
+      hasMenuItem: c.items.map(i => ({ '@type': 'MenuItem', name: i.name, ...(i.note ? { description: i.note } : {}) })),
+    })),
+  },
+};
+
 export default function Home() {
   const strip = [...business.events, ...dishes.filter((_, i) => i % 3 === 0).map(d => d.name)];
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <Nav />
       <Reveal />
       <main id="top">
