@@ -5,11 +5,13 @@ import Image from 'next/image';
 import Nav from '@/components/Nav';
 import HeroCarousel from '@/components/HeroCarousel';
 import MenuSection from '@/components/MenuSection';
-import ContactForm from '@/components/ContactForm';
+import EnquiryForm from '@/components/EnquiryForm';
+import CartDrawer from '@/components/CartDrawer';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import Reveal from '@/components/Reveal';
 import Year from '@/components/Year';
-import { ClocheIcon, MailIcon, PhoneIcon, PinIcon, PotIcon, StarIcon } from '@/components/Icons';
-import { FEATURED, business, categories, dishes, mailHref, telHref } from '@/lib/menu';
+import { ChatIcon, ClocheIcon, MailIcon, PhoneIcon, PinIcon, PotIcon, StarIcon } from '@/components/Icons';
+import { FEATURED, business, categories, dishes, mailHref, telHref, waHref } from '@/lib/menu';
 
 const VALUES = [
   { icon: <PotIcon />, title: 'Delicious meals', text: 'Cooked fresh for every event.' },
@@ -94,7 +96,7 @@ export default function Home() {
           <div className="wrap">
             <p className="kicker reveal">Our menu</p>
             <h2 className="reveal">Pick your favourites</h2>
-            <p className="sub reveal">Mix traditional and modern dishes. We build the menu around your event and guest count.</p>
+            <p className="sub reveal">Tap <b>Add to cart</b> on the dishes you&apos;d like, then send your selection to us on WhatsApp. We build the menu around your event and send you a quote.</p>
             <MenuSection categories={categories} dishes={dishes} />
             <div className="legend">
               <span className="tag traditional">Traditional</span><span className="tag modern">Modern</span><span className="tag both">Loved by all</span>
@@ -131,10 +133,11 @@ export default function Home() {
               <p className="kicker reveal">Contact</p>
               <h2 className="reveal">Planning an event? <span>Let&apos;s feed your guests.</span></h2>
               <a className="c-line reveal" href={telHref}><i><PhoneIcon /></i><span><small>Call us</small><b>{business.phoneDisplay}</b></span></a>
+              <a className="c-line reveal" href={waHref()} target="_blank" rel="noopener noreferrer"><i className="wa"><ChatIcon /></i><span><small>WhatsApp</small><b>Chat with us</b></span></a>
               <a className="c-line reveal" href={mailHref}><i><MailIcon /></i><span><small>Email</small><b>{business.email}</b></span></a>
               <div className="c-line reveal"><i><PinIcon /></i><span><small>Based in</small><b>{business.country}</b></span></div>
             </div>
-            <ContactForm email={business.email} events={business.events} />
+            <div className="reveal"><EnquiryForm events={business.events} id="contact" /></div>
           </div>
         </section>
       </main>
@@ -148,6 +151,8 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      <WhatsAppButton />
+      <CartDrawer dishes={dishes} events={business.events} />
     </>
   );
 }

@@ -2,6 +2,7 @@
 // Top navigation: turns solid after scrolling, and folds into a ☰ button on phones.
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import CartButton from './CartButton';
 
 const LINKS = [['#about', 'About'], ['#menu', 'Menu'], ['#events', 'Events'], ['#contact', 'Contact']];
 
@@ -22,6 +23,7 @@ export default function Nav() {
       <a href="#top" className="nav-logo" aria-label="Yisi Catering Services, home" onClick={close}>
         <Image src="/brand/logo-on-dark.png" alt="Yisi Catering Services" width={140} height={120} priority />
       </a>
+      <CartButton />
       <button className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(o => !o)}>
         <span /><span /><span />
       </button>

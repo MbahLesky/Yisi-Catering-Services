@@ -21,3 +21,6 @@ export const FEATURED = [
   'Jollof Rice', 'Ndolé', 'Achu & Yellow Soup', 'Grilled Chicken',
   'Water Fufu & Eru', 'Ekwang', 'Puff Puff & Beans', 'Koki Beans',
 ].map(n => dishes.find(d => d.name === n)).filter((d): d is Dish => Boolean(d));
+/** WhatsApp chat link, e.g. https://wa.me/237677484694 */
+export const waHref = (text?: string) =>
+  `https://wa.me/${business.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

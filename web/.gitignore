@@ -47,3 +47,4 @@ next-env.d.ts
 /src/data/menu.json
 /src/fonts
 /src/styles/tokens.css
+!.env.example
