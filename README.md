@@ -33,7 +33,7 @@ house parties in Cameroon.
 
 ## The website
 
-The site is a Next.js app in `web/`, hosted on Vercel. Every push to `main` updates the live
+The site is a Next.js app in `web/`, hosted on Vercel: **https://yisi-catering-services.vercel.app** Every push to `main` updates the live
 site, and every other branch gets its own preview link.
 
 ```bash
