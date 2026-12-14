@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yisi Catering Services: Social posts (1080 × 1080)</title>
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  /* Each <section class="page"> is one 1080 × 1080 post (Instagram / Facebook feed). */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #cfc7bd; font-family: var(--font-body); color: var(--ink); }
+  .page { width: 1080px; height: 1080px; position: relative; overflow: hidden; margin: 0 auto 40px; }
+  .dark   { background: var(--ink) url(../brand/pattern-on-dark.svg); color: #fff; }
+  .orange { background: var(--yisi-orange) url(../brand/pattern-on-orange.svg); }
+  .cream  { background: var(--cream) url(../brand/pattern-on-cream.svg); }
+  .disp   { font-family: var(--font-display); font-weight: 700; line-height: 1.02; }
+  .script { font-family: var(--font-script); }
+  .ph     { background-size: cover; background-position: center; }
+
+  /* Shared pieces */
+  .chip { display: inline-block; font-family: var(--font-display); font-weight: 600; border-radius: 999px; }
+  .tag { display: inline-block; font-weight: 700; color: #fff; border-radius: 999px; }
+  .traditional { background: var(--eru); } .modern { background: var(--pepper); } .both { background: var(--ink); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; display: flex; align-items: center;
+         justify-content: space-between; padding: 0 60px; background: var(--ink); color: #fff; }
+  .bar .n { font-family: var(--font-display); font-weight: 700; font-size: 46px; color: var(--sunrise); }
+  .bar .e { font-size: 26px; color: #d8cfc6; }
+  .btn { display: inline-block; font-family: var(--font-display); font-weight: 700; background: var(--yisi-orange);
+         color: var(--ink); border-radius: 999px; }
+
+  /* 1. Brand intro */
+  .intro { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 110px; }
+  .intro img { height: 430px; }
+  .intro .script { color: var(--sunrise); font-size: 72px; margin-top: 26px; }
+  .intro p { font-size: 34px; color: #e9e1d8; margin-top: 18px; }
+  .intro .bar { background: var(--yisi-orange); color: var(--ink); }
+  .intro .bar .n { color: var(--ink); } .intro .bar .e { color: var(--ink); font-weight: 500; }
+
+  /* 2. Dish spotlight (change data-dish to feature another dish) */
+  .spot .photo { position: absolute; top: 0; right: 0; width: 560px; height: 970px; border-bottom-left-radius: 320px; }
+  .spot .tx { position: absolute; left: 64px; top: 90px; width: 410px; }
+  .spot .k { font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: .16em; color: var(--pepper); }
+  .spot h1 { font-size: 112px; margin: 22px 0 18px; }
+  .spot .tag { font-size: 26px; padding: 8px 22px; }
+  .spot .d { font-size: 30px; line-height: 1.4; color: var(--muted); margin-top: 34px; }
+  .spot .script { font-size: 54px; color: var(--pepper); margin-top: 40px; line-height: 1.1; }
+  .spot .logo { position: absolute; left: 64px; bottom: 140px; height: 150px; }
+
+  /* 3. Events we cater */
+  .events .photo { position: absolute; inset: 0; background-position: center 30%; }
+  .events .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,19,17,.75) 0%, rgba(22,19,17,0) 22%, rgba(22,19,17,.1) 36%, rgba(22,19,17,.94) 72%); }
+  .events .tx { position: absolute; left: 64px; right: 64px; bottom: 170px; color: #fff; }
+  .events .script { color: var(--sunrise); font-size: 58px; }
+  .events h1 { font-size: 104px; margin: 6px 0 34px; }
+  .events .chips { display: flex; flex-wrap: wrap; gap: 16px; }
+  .events .chip { background: var(--yisi-orange); color: var(--ink); font-size: 32px; padding: 12px 30px; }
+  .events .logo { position: absolute; top: 48px; right: 56px; height: 150px; }
+
+  /* 4. Book us */
+  .book { text-align: center; padding-top: 86px; }
+  .book .script { font-size: 64px; color: var(--ink); }
+  .book h1 { font-size: 132px; margin: 6px 0 0; }
+  .book .plates { display: flex; justify-content: center; gap: 26px; margin: 54px 0 50px; }
+  .book .plates div { width: 230px; height: 230px; border-radius: 50%; border: 10px solid var(--cream); }
+  .book .btn { background: var(--ink); color: var(--sunrise); font-size: 68px; padding: 22px 60px; }
+  .book .e { font-size: 34px; margin-top: 28px; font-weight: 500; }
+
+  /* 5–8. Menu carousel */
+  .cover { text-align: center; padding-top: 120px; }
+  .cover img { height: 300px; }
+  .cover h1 { font-size: 170px; margin-top: 30px; letter-spacing: .02em; }
+  .cover .script { color: var(--sunrise); font-size: 60px; margin-top: 10px; }
+  .cover .stat { font-size: 34px; color: #e9e1d8; margin-top: 34px; }
+  .cover .stat b { color: var(--sunrise); }
+  .swipe { position: absolute; right: 60px; bottom: 50px; font-family: var(--font-display); font-weight: 600; font-size: 32px;
+           color: var(--ink); background: var(--yisi-orange); padding: 12px 30px; border-radius: 999px; }
+  .num { position: absolute; bottom: 36px; left: 0; right: 0; text-align: center; z-index: 2; font-family: var(--font-display);
+         font-weight: 600; font-size: 30px; color: #d8cfc6; }
+
+  .slide { padding: 56px 60px 0; }
+  .slide .bar { z-index: 1; }
+  .slide .g-cat + .g-cat { margin-top: 34px; }
+  .slide h3 { font-family: var(--font-display); font-weight: 700; font-size: 52px; display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
+  .slide h3::after { content: ""; flex: 1; height: 6px; border-radius: 3px; background: var(--yisi-orange); }
+  .g-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 18px; }
+  .g-item { width: 228px; text-align: center; }
+  .g-ph { width: 200px; height: 200px; margin: 0 auto 12px; border-radius: 50%; background-size: cover; background-position: center;
+          border: 8px solid var(--yisi-orange); }
+  .g-item b { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.12; display: block; }
+  .s-big .g-ph { width: 220px; height: 220px; } .s-big .g-item { width: 228px; } .s-big .g-items { gap: 40px 16px; }
+  .s-five .g-ph { width: 166px; height: 166px; border-width: 7px; } .s-five .g-item { width: 180px; } .s-five .g-items { gap: 20px 15px; }
+  .s-five .g-item b { font-size: 26px; }
+  .s-small .g-ph { width: 150px; height: 150px; border-width: 7px; } .s-small .g-item { width: 180px; }
+  .s-small .g-item b { font-size: 25px; } .s-small h3 { font-size: 44px; margin-bottom: 18px; }
+  .s-small .g-cat + .g-cat { margin-top: 22px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Brand intro -->
+<section class="page dark intro">
+  <img src="../brand/assets/logo-on-dark.png" alt="Yisi Catering Services">
+  <div class="script" data-f="tagline"></div>
+  <p>Traditional &amp; modern meals for every event</p>
+  <div class="bar"><span class="n" data-f="phoneDisplay"></span><span class="e" data-f="email"></span></div>
+</section>
+
+<!-- 2. Dish spotlight: change data-dish to any dish name in data/menu.json -->
+<section class="page cream spot" data-dish="Ndolé">
+  <div class="photo ph" data-d="img"></div>
+  <div class="tx">
+    <div class="k">DISH OF THE WEEK</div>
+    <h1 class="disp" data-d="name"></h1>
+    <span class="tag" data-d="tag"></span>
+    <p class="d">A Cameroonian favourite, cooked fresh for your guests.</p>
+    <div class="script">Book it for<br>your event</div>
+  </div>
+  <img class="logo" src="../brand/assets/logo-on-light.png" alt="">
+  <div class="bar"><span class="n" data-f="phoneDisplay"></span><span class="e" data-f="email"></span></div>
+</section>
+
+<!-- 3. Events we cater -->
+<section class="page events">
+  <div class="photo ph" style="background-image:url(../assets/people/team-3.jpg)"></div>
+  <div class="shade"></div>
+  <img class="logo" src="../brand/assets/logo-on-dark.png" alt="">
+  <div class="tx">
+    <div class="script">Your day, our kitchen</div>
+    <h1 class="disp">We cater<br>every celebration</h1>
+    <div class="chips" data-chips="events"></div>
+  </div>
+  <div class="bar"><span class="n" data-f="phoneDisplay"></span><span class="e" data-f="email"></span></div>
+</section>
+
+<!-- 4. Book us -->
+<section class="page orange book">
+  <div class="script">Planning an event?</div>
+  <h1 class="disp">Let's feed<br>your guests.</h1>
+  <div class="plates">
+    <div class="ph" style="background-image:url(../assets/food/jollof-rice.jpg)"></div>
+    <div class="ph" style="background-image:url(../assets/food/achu.jpg)"></div>
+    <div class="ph" style="background-image:url(../assets/food/grilled-chicken.jpg)"></div>
+  </div>
+  <span class="btn" data-f="phoneDisplay"></span>
+  <div class="e" data-f="email"></div>
+</section>
+
+<!-- 5–9. Menu carousel -->
+<section class="page dark cover">
+  <img src="../brand/assets/logo-on-dark.png" alt="">
+  <h1 class="disp">OUR MENU</h1>
+  <div class="script">Traditional &amp; modern</div>
+  <div class="stat"><b data-count="categories"></b> categories · <b data-count="dishes"></b> dishes · made fresh for your event</div>
+  <div class="swipe">Swipe →</div>
+</section>
+
+<section class="page cream slide s-big"><div class="num">2 / 5</div><div data-grid="traditional"></div>
+  <div class="bar"><span class="n" data-f="phoneDisplay"></span><span class="e">Swipe for more →</span></div></section>
+
+<section class="page cream slide s-five"><div class="num">3 / 5</div><div data-grid="rice,proteins"></div>
+  <div class="bar"><span class="n" data-f="phoneDisplay"></span><span class="e">Swipe for more →</span></div></section>
+
+<section class="page cream slide s-small"><div class="num">4 / 5</div><div data-grid="breakfast,salads,sweets"></div>
+  <div class="bar"><span class="n" data-f="phoneDisplay"></span><span class="e">Swipe for more →</span></div></section>
+
+<section class="page cream slide"><div class="num">5 / 5</div><div data-grid="drinks"></div>
+  <div style="text-align:center;margin-top:70px">
+    <div class="script" style="font-size:60px;color:var(--pepper)">Tell us your date &amp; guest count</div>
+    <p style="font-size:34px;color:var(--muted);margin-top:14px">We build your menu and send a quote.</p>
+  </div>
+  <div class="bar"><span class="n" data-f="phoneDisplay"></span><span class="e" data-f="email"></span></div></section>
+
+<script src="../assets/js/fill.js" data-root=".."></script>
+</body>
+</html>

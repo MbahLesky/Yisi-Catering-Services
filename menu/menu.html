@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yisi Catering Services — Menu</title>
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  /* A4 = 210 × 297 mm. Two pages: front and back of one printed sheet. */
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d2ca; font-family: var(--font-body); color: var(--ink); }
+  .page { width: 210mm; height: 297mm; margin: 0 auto 24px; position: relative; overflow: hidden;
+          background: var(--cream) url(../brand/pattern-on-cream.svg); display: flex; flex-direction: column; page-break-after: always; }
+  @media print { body { background: none; } .page { margin: 0; } }
+
+  /* Header (front) */
+  .hero { background: var(--ink) url(../brand/pattern-on-dark.svg); color: #fff; text-align: center; padding: 18px 20px 16px; position: relative; }
+  .hero img { height: 104px; }
+  .hero .t { font-family: var(--font-display); font-weight: 700; font-size: 36px; letter-spacing: .04em; margin-top: 4px; }
+  .hero .s { font-family: var(--font-script); color: var(--sunrise); font-size: 22px; margin-top: 2px; }
+  .events { background: var(--yisi-orange); text-align: center; padding: 9px; font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: .03em; }
+
+  /* Categories */
+  .body { padding: 16px 34px 0; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .cat h2 { font-family: var(--font-display); font-weight: 700; font-size: 25px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .cat h2::after { content: ""; flex: 1; height: 3px; background: var(--yisi-orange); border-radius: 2px; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 22px; }
+  .item { display: flex; align-items: center; gap: 13px; }
+  .ph { width: 92px; height: 92px; border-radius: 50%; background-size: cover; background-position: center; border: 4px solid var(--yisi-orange); flex: none; }
+  .item b { font-family: var(--font-display); font-weight: 600; font-size: 18px; display: block; line-height: 1.15; }
+  .item .note { font-size: 12.5px; color: var(--muted); display: block; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; margin-top: 4px; }
+  .traditional { background: var(--eru); } .modern { background: var(--pepper); } .both { background: var(--ink); }
+
+  /* Compact layout for the back page */
+  .back .body { gap: 10px; padding-top: 20px; flex: none; }
+  .back .ph { width: 78px; height: 78px; border-width: 4px; }
+  .back .item b { font-size: 16.5px; }
+  .back .cat h2 { font-size: 22px; margin-bottom: 8px; }
+  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .trio .items { grid-template-columns: 1fr; }
+  .trio .ph { width: 70px; height: 70px; }
+  .trio .item { gap: 10px; }
+
+  /* Event packages panel (back) */
+  .pk { flex: none; margin: 14px 34px 10px; display: grid; grid-template-columns: 250px 1fr; border-radius: 18px; overflow: hidden; background: var(--ink); color: #fff; }
+  .pk-ph { background: url(../assets/people/team-3.jpg) center 35%/cover; min-height: 150px; }
+  .pk-tx { padding: 20px 24px; }
+  .pk h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--sunrise); }
+  .pk ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 12px 0; }
+  .pk li { font-weight: 700; font-size: 14.5px; padding-left: 18px; position: relative; }
+  .pk li::before { content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--yisi-orange); }
+  .pk p { font-size: 13.5px; color: #d8cfc6; line-height: 1.5; }
+  .legend { justify-content: center; }
+
+  /* Footer */
+  .foot { margin-top: auto; background: var(--ink); color: #fff; padding: 14px 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .foot .bk { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--ink); background: var(--yisi-orange); padding: 7px 16px; border-radius: 999px; }
+  .foot .ph-n { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--sunrise); }
+  .foot .em { font-size: 14px; color: #d8cfc6; }
+  .legend { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); padding: 0 34px 14px; }
+  .legend .tag { margin: 0; }
+  .promise { text-align: center; font-family: var(--font-script); font-size: 21px; color: var(--pepper); padding: 4px 34px 14px; }
+</style>
+</head>
+<body>
+
+<section class="page front">
+  <div class="hero">
+    <img src="../brand/assets/logo-on-dark.png" alt="Yisi Catering Services">
+    <div class="t">OUR MENU</div>
+    <div class="s" data-f="tagline"></div>
+  </div>
+  <div class="events" data-f="events"></div>
+  <div class="body" data-cats="traditional,rice"></div>
+  <div class="foot" style="margin-top:10px"><span class="bk">Book now</span><span class="ph-n" data-f="phoneDisplay"></span><span class="em" data-f="email"></span></div>
+</section>
+
+<section class="page back">
+  <div class="body">
+    <div data-cats="proteins"></div>
+    <div data-cats="breakfast"></div>
+    <div class="trio"><div data-cats="salads"></div><div data-cats="sweets"></div><div data-cats="drinks"></div></div>
+  </div>
+  <div class="pk">
+    <div class="pk-ph"></div>
+    <div class="pk-tx">
+      <h2>Event Packages</h2>
+      <ul><li>Wedding Package</li><li>Corporate Package</li><li>Engagement</li><li>House Parties &amp; more</li></ul>
+      <p>Tell us your date and guest count. We build your menu and quote.</p>
+    </div>
+  </div>
+  <div class="legend"><span class="tag traditional">Traditional</span><span class="tag modern">Modern</span><span class="tag both">Loved by all</span></div>
+  <div class="promise" data-f="promise"></div>
+  <div class="foot"><span class="bk">Book now</span><span class="ph-n" data-f="phoneDisplay"></span><span class="em" data-f="email"></span></div>
+</section>
+
+<script>
+  // Fill the menu from data/menu.json. Change a dish there, re-export, and the menu updates.
+  const tagText = { traditional: 'Traditional', modern: 'Modern', both: 'Loved by all' };
+  fetch('../data/menu.json').then(r => r.json()).then(({ business, categories }) => {
+    document.querySelectorAll('[data-f]').forEach(el => {
+      const v = business[el.dataset.f];
+      el.textContent = Array.isArray(v) ? v.join('  ·  ') : v;
+    });
+    document.querySelectorAll('[data-cats]').forEach(box => {
+      box.innerHTML = box.dataset.cats.split(',').map(id => {
+        const c = categories.find(c => c.id === id);
+        return `<div class="cat"><h2>${c.name}</h2><div class="items">${c.items.map(i => `
+          <div class="item">
+            <div class="ph" style="background-image:url(../assets/food/${i.image})"></div>
+            <div><b>${i.name}</b>${i.note ? `<span class="note">${i.note}</span>` : ''}<span class="tag ${i.style}">${tagText[i.style]}</span></div>
+          </div>`).join('')}</div></div>`;
+      }).join('');
+    });
+    document.body.dataset.ready = '1';
+  });
+</script>
+</body>
+</html>
